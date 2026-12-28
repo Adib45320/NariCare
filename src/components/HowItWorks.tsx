@@ -19,7 +19,7 @@ const steps = [
   {
     icon: Truck,
     title: "Receive every month",
-    description: "Discreet delivery, always on time"
+    description: "Discreet delivery in plain packaging"
   }
 ];
 

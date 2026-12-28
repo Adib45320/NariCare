@@ -5,24 +5,21 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Sparkles, Home } from "lucide-react";
+import { CalendarIcon, Home } from "lucide-react";
 import { format, addDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 
-const SHEET_WEBHOOK_URL = "YOUR_WEBHOOK_URL_HERE";
-
 const PeriodTracker = () => {
   const [startDate, setStartDate] = useState<Date>();
   const [endDate, setEndDate] = useState<Date>();
   const [cycleLength, setCycleLength] = useState<string>("");
-  const [email, setEmail] = useState<string>("");
   const [predictedDate, setPredictedDate] = useState<string>("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!startDate || !endDate) {
@@ -41,32 +38,10 @@ const PeriodTracker = () => {
     setPredictedDate(predictedDateStr);
     setIsSubmitted(true);
 
-    // Send data to Google Sheet
-    try {
-      const data = {
-        startDate: format(startDate, "yyyy-MM-dd"),
-        endDate: format(endDate, "yyyy-MM-dd"),
-        cycleLength: cycle,
-        email: email || "Not provided",
-        nextPeriod: format(nextPeriod, "yyyy-MM-dd"),
-        timestamp: new Date().toISOString(),
-      };
-
-      if (SHEET_WEBHOOK_URL !== "YOUR_WEBHOOK_URL_HERE") {
-        await fetch(SHEET_WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        });
-      }
-
-      toast({
-        title: "Success! 💗",
-        description: "Got it! We'll remind you before your next cycle 💌",
-      });
-    } catch (error) {
-      console.error("Error sending data:", error);
-    }
+    toast({
+      title: "Here's your estimate 💗",
+      description: `Around ${predictedDateStr}`,
+    });
   };
 
   const products = [
@@ -109,15 +84,11 @@ const PeriodTracker = () => {
         <div className="max-w-4xl mx-auto space-y-12">
           {/* Header */}
           <div className="text-center space-y-4 animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-6 py-2 bg-primary/20 rounded-full mb-4">
-              <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium">AI-Powered Tracking</span>
-            </div>
             <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              Track Your Cycle with AI 💗
+              Track Your Cycle 💗
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Log your period dates and let our AI help you stay prepared.
+              Add your last period dates to see when the next one is likely to start.
             </p>
           </div>
 
@@ -201,21 +172,6 @@ const PeriodTracker = () => {
                   />
                 </div>
 
-                {/* Email */}
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email (optional)</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="your@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                  <p className="text-sm text-muted-foreground">
-                    We'll send you a reminder before your next cycle
-                  </p>
-                </div>
-
                 <Button type="submit" variant="cta" size="lg" className="w-full">
                   Track My Cycle
                 </Button>
@@ -229,7 +185,7 @@ const PeriodTracker = () => {
                   </p>
                   <p className="text-2xl font-bold text-accent">{predictedDate}</p>
                   <p className="text-sm text-muted-foreground mt-4">
-                    Got it! We'll remind you before your next cycle 💌
+                    This is your last start date plus your cycle length. Real cycles vary, so treat it as a guide.
                   </p>
                 </div>
               )}

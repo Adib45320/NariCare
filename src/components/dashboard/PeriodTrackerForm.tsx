@@ -104,7 +104,7 @@ const PeriodTrackerForm = ({ userId, onDataUpdate }: PeriodTrackerFormProps) => 
         <div className="space-y-1.5">
           <CardTitle>Track Your Cycle</CardTitle>
           <CardDescription>
-            Enter your period dates to get AI-powered predictions
+            Enter your period dates to estimate your next one
           </CardDescription>
         </div>
         <Button

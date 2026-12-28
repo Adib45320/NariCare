@@ -29,7 +29,7 @@ const Privacy = () => {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-pink-500 rounded-full" />
-              <span>Privacy guaranteed</span>
+              <span>Cycle data private to your account</span>
             </div>
           </div>
         </div>

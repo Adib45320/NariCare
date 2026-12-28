@@ -192,7 +192,7 @@ const Dashboard = () => {
           <section className="space-y-4">
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5 text-primary" />
-              <h2 className="text-2xl font-bold">AI Period Tracker</h2>
+              <h2 className="text-2xl font-bold">Period Tracker</h2>
             </div>
             {periodData.length === 0 ? (
               <div className="bg-primary/10 border border-primary/20 rounded-lg p-6 text-center">
