@@ -1,64 +1,51 @@
-# 🌸 NariCare
+# NariCare (নারীCare)
 
-NariCare is a project focused on creating thoughtful, accessible, and technology-driven solutions designed to support and empower women in everyday life.
+A web app for monthly delivery of sanitary pads in Bangladesh. Customers pick a brand, quantity and delivery date, subscribe, and manage it from a dashboard. It also has a simple period tracker.
 
-The goal is simple: combine technology with meaningful impact.
+## What it does
 
----
+**For customers**
+- Order once or subscribe monthly
+- Pay by bKash or Nagad with a transaction ID, or choose cash on delivery
+- Change products, delivery date or address from the dashboard
+- Log period dates and see an estimate of the next one
 
-## ✨ Vision
+**For admins**
+- See users, orders and subscriptions
+- Check payments and update subscription status
+- Manage products and stock
 
-To build practical digital solutions that improve wellbeing, accessibility, and support systems through clean design and smart technology.
+## How the period estimate works
 
----
+It is the last start date plus the cycle length, or 28 days if none is given. There is no AI in it, and it isn't medical advice.
 
-## 🎯 Objectives
+## Who can see what
 
-- Create user-friendly solutions with real-world value
-- Focus on accessibility, privacy, and simplicity
-- Use technology to solve everyday challenges
-- Build a platform that can grow into a larger ecosystem
+Access is enforced in the database with Supabase row level security. Customers can only read their own profile, cycle dates, orders and subscriptions. Admin access comes from a separate roles table. The rules are in [`supabase/`](supabase).
 
----
+## Built with
 
-## 🧠 Core Ideas
+- React, TypeScript and Vite
+- Tailwind CSS and shadcn/ui
+- Supabase for sign-in, the Postgres database and access rules
 
-- Human-centered design
-- Inclusive technology
-- Practical, problem-solving approach
-- Minimal and intuitive user experience
+## Run it
 
----
+You need Node 18 or newer and a Supabase project.
 
-## 🛠️ Tech Stack (Planned / Current)
+```bash
+npm install
+npm run dev
+```
 
-- Frontend: HTML, CSS, JavaScript
-- Backend: (Planned) Java / Node.js / Python
-- Database: (Planned) File-based or SQL storage
-- Design: Figma / Modern UI principles
+1. Run `supabase/combined_migrations.sql` in your project's SQL editor.
+2. Put your project's values in `.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `VITE_SUPABASE_PROJECT_ID`.
 
----
+## Not done yet
 
-## 🚀 Future Roadmap
+- Reminders. The preferred payment date is saved, but nothing is sent.
+- A payment gateway. An admin checks bKash and Nagad payments by hand, and card payments aren't connected.
 
-- 📱 Mobile-first experience
-- 🔐 Secure user system
-- 🧠 Smart assistance features
-- 📊 Personalized recommendations
-- 🌐 Scalable platform architecture
+## Author
 
----
-
-## 👨‍💻 Author
-
-Built by **Adib Syed**  
-CSE Student @ AIUB  
-Founder @ AR Solution
-
----
-
-## ⭐ Support
-
-If you believe in meaningful tech projects, feel free to star this repo.
-
-
+Adib Syed, BSc CSE student at AIUB, Dhaka. Built with help from AI coding tools.

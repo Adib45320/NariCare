@@ -272,8 +272,8 @@ const SubscriptionPayment = () => {
 
       // Show success toast first
       toast({
-        title: "Success! 🎉",
-        description: "Your subscription has been activated",
+        title: "Subscription sent! 🎉",
+        description: "It starts once your payment is checked",
       });
 
       // Fire confetti immediately after toast
@@ -512,9 +512,9 @@ const SubscriptionPayment = () => {
                 </div>
               )}
 
-              {/* Payment Notification Date */}
+              {/* Payment date */}
               <div className="space-y-2">
-                <Label>Monthly Payment Notification Date</Label>
+                <Label>Preferred monthly payment date</Label>
 
                 {hasPeriodData ? (
                   // Auto date from period tracker
@@ -524,7 +524,7 @@ const SubscriptionPayment = () => {
                       <span className="font-medium">{format(notificationDate!, "MMMM do, yyyy")}</span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Auto-set 3 days before your predicted period start — so your pads arrive right on time.
+                      Set to 3 days before your next estimated period.
                     </p>
                   </>
                 ) : (
@@ -534,7 +534,7 @@ const SubscriptionPayment = () => {
                       <Info className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
                       <div className="space-y-1">
                         <p className="font-medium text-foreground">
-                          Use the Period Tracker for a smarter reminder!
+                          Not sure which date to pick?
                         </p>
                         <p className="text-muted-foreground text-xs">
                           If you log your cycle in the{" "}
@@ -544,7 +544,7 @@ const SubscriptionPayment = () => {
                           >
                             Period Tracker
                           </Link>
-                          , we'll automatically set your notification 3 days before your predicted period. Otherwise, pick a date below.
+                          , this fills in for you, 3 days before your next estimated period. Otherwise, pick a date below.
                         </p>
                       </div>
                     </div>
@@ -561,7 +561,7 @@ const SubscriptionPayment = () => {
                           <CalendarIcon className="mr-2 h-4 w-4" />
                           {notificationDate
                             ? format(notificationDate, "MMMM do, yyyy")
-                            : "Pick your preferred reminder date"}
+                            : "Pick a date"}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
@@ -576,7 +576,7 @@ const SubscriptionPayment = () => {
                       </PopoverContent>
                     </Popover>
                     <p className="text-xs text-muted-foreground">
-                      We'll send you a monthly reminder on this date.
+                      Saved with your subscription.
                     </p>
                   </>
                 )}

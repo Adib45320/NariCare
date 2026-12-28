@@ -30,9 +30,6 @@ const Testimonials = () => {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
             What Women Are Saying
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Trusted by hundreds of women across Bangladesh
-          </p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">

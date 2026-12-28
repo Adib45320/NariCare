@@ -10,20 +10,20 @@ const benefits = [
   {
     icon: Clock,
     emoji: "⏰",
-    title: "Always on time",
-    description: "Never run out unexpectedly"
+    title: "Monthly delivery",
+    description: "You choose the delivery date"
   },
   {
     icon: MessageCircle,
     emoji: "💬",
-    title: "Flexible schedule & payment",
-    description: "Pause, skip, or modify anytime"
+    title: "Change your plan",
+    description: "Edit products, date or address from your dashboard"
   },
   {
     icon: Heart,
     emoji: "💗",
-    title: "Trusted brands only",
-    description: "Quality products you can rely on"
+    title: "Brands you know",
+    description: "Senora, Whisper, Joya and more"
   }
 ];
 
